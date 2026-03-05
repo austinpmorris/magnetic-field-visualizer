@@ -1,0 +1,305 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0d0d1a 0%, #111827 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 14px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: #fff;
+    background-clip: unset;
+    color: #fff;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ── Toolbar ──────────────────────────────── */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.toolbar-label {
+    font-size: 0.72rem;
+    color: #718096;
+    margin-right: 2px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tool-btn {
+    padding: 6px 13px;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e0;
+    font-size: 0.8rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+    white-space: nowrap;
+}
+
+.tool-btn:hover {
+    background: rgba(0, 212, 255, 0.1);
+    border-color: rgba(0, 212, 255, 0.4);
+    color: #fff;
+}
+
+.tool-btn.active {
+    background: rgba(0, 212, 255, 0.18);
+    border-color: #00d4ff;
+    color: #fff;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.25);
+}
+
+/* ── Controls bar ─────────────────────────── */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0 0 12px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    margin-bottom: 12px;
+}
+
+.divider {
+    width: 1px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+/* ── Display mode toggles ─────────────────── */
+
+.mode-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.mode-btn {
+    padding: 5px 11px;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #a0aec0;
+    font-size: 0.78rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+    white-space: nowrap;
+}
+
+.mode-btn:hover {
+    background: rgba(124, 58, 237, 0.12);
+    border-color: rgba(124, 58, 237, 0.5);
+    color: #fff;
+}
+
+.mode-btn.active {
+    background: rgba(124, 58, 237, 0.22);
+    border-color: #7c3aed;
+    color: #fff;
+    box-shadow: 0 0 8px rgba(124, 58, 237, 0.3);
+}
+
+/* ── Sliders ──────────────────────────────── */
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.control-group label {
+    font-size: 0.8rem;
+    color: #718096;
+    white-space: nowrap;
+}
+
+.control-group span {
+    font-size: 0.8rem;
+    color: #e2e8f0;
+    min-width: 26px;
+    text-align: right;
+}
+
+input[type="range"] {
+    width: 100px;
+    -webkit-appearance: none;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #00d4ff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 212, 255, 0.4);
+}
+
+/* ── Rotation panel ───────────────────────── */
+
+.rotation-panel {
+    display: none;   /* shown via JS inline style */
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rotation-panel.visible {
+    display: flex;
+}
+
+/* ── Action buttons ───────────────────────── */
+
+#deleteBtn,
+#clearBtn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 600;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: opacity 0.12s, transform 0.1s, box-shadow 0.12s;
+}
+
+#deleteBtn {
+    background: linear-gradient(90deg, #e74c3c, #c0392b);
+}
+
+#deleteBtn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+#deleteBtn:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(231, 76, 60, 0.4);
+}
+
+#clearBtn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+}
+
+#clearBtn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+/* ── Canvas slot (Three.js mounts here) ───── */
+
+.canvas-slot {
+    width: 100%;
+    height: 600px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+}
+
+.canvas-slot canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    cursor: crosshair;
+    outline: none;
+}
+
+.canvas-slot canvas.dragging-magnet { cursor: move !important; }
+.canvas-slot canvas.hovering-magnet { cursor: pointer !important; }
+
+/* ── Footer ───────────────────────────────── */
+
+footer {
+    text-align: center;
+    padding: 14px 0;
+    color: #4a5568;
+    font-size: 0.8rem;
+}
+
+kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    font-family: monospace;
+    font-size: 0.75em;
+    color: #a0aec0;
+}
+
+/* ── Responsive ───────────────────────────── */
+
+@media (max-width: 768px) {
+    header h1      { font-size: 1.7rem; }
+    .toolbar,
+    .controls      { justify-content: center; }
+    .divider       { display: none; }
+    .canvas-slot   { height: 420px; }
+}

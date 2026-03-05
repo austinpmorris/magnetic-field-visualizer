@@ -1,0 +1,12 @@
+{
+  "name": "magnetic-field-visualizer",
+  "version": "1.0.0",
+  "description": "An interactive app for visualizing magnetic fields",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["magnetic", "field", "visualization", "physics", "simulation"],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetic Field Visualizer 3D</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Magnetic Field Visualizer <span class="badge">3D</span></h1>
+        </header>
+
+        <main>
+            <!-- Magnet type toolbar -->
+            <div class="toolbar" id="magnetToolbar">
+                <span class="toolbar-label">Place:</span>
+                <button class="tool-btn active" data-type="bar-magnet">Bar Magnet</button>
+                <button class="tool-btn" data-type="dipole">Dipole</button>
+                <button class="tool-btn" data-type="wire">Wire</button>
+                <button class="tool-btn" data-type="solenoid">Solenoid</button>
+                <button class="tool-btn" data-type="horseshoe">Horseshoe</button>
+                <button class="tool-btn" data-type="cube">Cube</button>
+                <button class="tool-btn" data-type="sphere">Sphere</button>
+            </div>
+
+            <!-- Global controls -->
+            <div class="controls">
+                <!-- Display mode toggles -->
+                <div class="mode-group" id="displayModes">
+                    <span class="toolbar-label">Show:</span>
+                    <button class="mode-btn active" data-mode="arrows"  title="Field direction arrows on ground plane">Arrows</button>
+                    <button class="mode-btn"        data-mode="lines"   title="3D field lines traced from poles">Field Lines</button>
+                    <button class="mode-btn"        data-mode="heatmap" title="Field strength color map on ground">Heatmap</button>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="control-group">
+                    <label for="arrowDensity">Density:</label>
+                    <input type="range" id="arrowDensity" min="5" max="30" value="15">
+                </div>
+
+                <div class="control-group">
+                    <label for="defaultStrength">Strength:</label>
+                    <input type="range" id="defaultStrength" min="1" max="100" value="50">
+                    <span id="strengthValue">50</span>
+                </div>
+
+                <!-- Position & Rotation panel (shown when a magnet is selected) -->
+                <div id="rotationPanel" class="rotation-panel">
+                    <div class="divider"></div>
+                    <div class="control-group">
+                        <label for="heightSlider">Height:</label>
+                        <input type="range" id="heightSlider" min="-200" max="200" value="0">
+                        <span id="heightValue">0</span>
+                    </div>
+                    <div class="divider"></div>
+                    <span class="toolbar-label">Rotate:</span>
+                    <div class="control-group">
+                        <label for="rotX">X:</label>
+                        <input type="range" id="rotX" min="-180" max="180" value="0">
+                        <span id="rotXValue">0°</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="rotY">Y:</label>
+                        <input type="range" id="rotY" min="-180" max="180" value="0">
+                        <span id="rotYValue">0°</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="rotZ">Z:</label>
+                        <input type="range" id="rotZ" min="-180" max="180" value="0">
+                        <span id="rotZValue">0°</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <button id="deleteBtn" disabled>Delete</button>
+                <button id="clearBtn">Clear All</button>
+            </div>
+
+            <!-- Three.js mounts its canvas here -->
+            <div id="canvasSlot" class="canvas-slot"></div>
+        </main>
+
+        <footer>
+            <p>
+                Left-click to place &nbsp;·&nbsp;
+                Left-drag to move &nbsp;·&nbsp;
+                Shift-drag to raise/lower &nbsp;·&nbsp;
+                Right-drag to orbit &nbsp;·&nbsp;
+                Scroll to zoom &nbsp;·&nbsp;
+                <kbd>Del</kbd> remove &nbsp;·&nbsp;
+                <kbd>Ctrl+Z/Y</kbd> undo/redo &nbsp;·&nbsp;
+                <kbd>Ctrl+D</kbd> duplicate
+            </p>
+        </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
